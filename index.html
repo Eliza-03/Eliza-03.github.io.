@@ -1,239 +1,951 @@
 <!DOCTYPE html>
+<!-- ============================================================
+  Psicóloga Eli — Terapia de pareja y sexualidad | Psicología con Hilo
+  Página estática de una sola página, reconstruida exactamente según
+  el prompt aprobado por Eli. No cambiar textos, colores, orden de
+  secciones, precios ni enlaces. La psicología va primero; los
+  amigurumis ("Psicología con Hilo") van después, como complemento.
+
+  IMÁGENES (archivos reales del repositorio, todos en la raíz,
+  sin carpeta assets/):
+  - "logo psicologia.jpg"        = assets/logo.png (logo: cerebro en acuarela)
+  - "liz_pagina.jpg"             = assets/eli-consultorio.jpg (foto de Eli,
+                                   se usa en la portada y en "Sobre mí")
+  - "Psicología y amiguru.png"   = assets/hilo.jpg (escena de Hilo)
+  - "am_1.png"                   = assets/abeja.jpg
+  - "am_8.png"                   = assets/sirena.jpg
+  - "am_11.jpeg"                 = assets/stitch.jpg
+  - "am_15.png"                  = assets/princesa.jpg
+  - "am_19.png"                  = assets/bailarina.jpg
+  - "am_24.jpeg"                 = assets/unicornio.jpg
+  Los nombres de archivo se usan tal cual están en el repositorio,
+  con espacios y acentos.
+============================================================ -->
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Acompañamiento Psicológico | Inicio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Psicóloga Eli — Terapia de pareja y sexualidad | Psicología con Hilo</title>
+<meta name="description" content="Psicóloga Eli, Lic. Elizabeth Calderón Hernández. Terapia de pareja, terapia sexual y acompañamiento individual con calidez, discreción y criterio profesional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ COLORES EXACTOS ============ */
+:root{
+  --bg:#faf7f2;
+  --bg-2:#f3ece3;
+  --surface:#ffffff;
+  --surface-2:#f7f1e8;
+  --ink:#2e2230;
+  --ink-2:#5d4f5e;
+  --line:#e3d8cc;
+  --plum:#4a2c44;
+  --plum-deep:#382136;
+  --rose:#9c4a6b;
+  --rose-soft:#f3e2e9;
+  --sage:#5f7263;
+  --sage-soft:#e6ede4;
+  --gold:#b98a3e;
+  --wa:#1faa55;
+  --wa-ink:#0b3d20;
+  --shadow:0 10px 30px rgba(56,33,54,.10);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1d1520;
+    --bg-2:#241a29;
+    --surface:#2a1f30;
+    --surface-2:#312538;
+    --ink:#f2eaf0;
+    --ink-2:#cbbcc9;
+    --line:#463650;
+    --plum:#e8cfe0;
+    --plum-deep:#f5e9f1;
+    --rose:#e59abb;
+    --rose-soft:#3d2739;
+    --sage:#a9c2ae;
+    --sage-soft:#2c362c;
+    --gold:#dcb26a;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  /* En modo oscuro, el botón principal y el botón "Agendar cita" del menú
+     usan fondo --rose (#e59abb) con texto #241021. */
+  .btn-primary{ background:var(--rose); color:#241021; }
+  /* En modo oscuro, la sección Psicología con Hilo usa fondo #17101b. */
+  .hilo{ background:#17101b; }
+}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+/* ============ BASE ============ */
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  font-family:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size:17px;
+  line-height:1.6;
+  background:var(--bg);
+  color:var(--ink);
+}
+h1,h2,h3{
+  font-family:"Playfair Display", Georgia, serif;
+  line-height:1.15;
+  color:var(--plum-deep);
+  margin:0;
+}
+h1{ font-weight:700; }
+h2{ font-weight:600; }
+h3{ font-weight:600; }
+p{ margin:0; }
+img{ max-width:100%; display:block; }
+a{ color:var(--rose); }
+.container{ max-width:1120px; margin:0 auto; padding-left:20px; padding-right:20px; }
+section{ padding:56px 0; }
+.section-head{ max-width:44rem; margin-bottom:30px; }
+.section-head h2{ font-size:clamp(1.7rem, 3.4vw, 2.3rem); margin-bottom:10px; }
+.section-head p{ color:var(--ink-2); }
 
-        body {
-            font-family: "Segoe UI", Arial, sans-serif;
-            background: linear-gradient(rgba(15,15,20,0.82), rgba(15,15,20,0.82)),
-                        url("fondo 44-2.jpg");
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            color: #f5f5f5;
-            text-align: center;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
+/* ============ BOTONES ============ */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  border-radius:999px;
+  padding:12px 22px;
+  font-weight:700;
+  min-height:44px;
+  text-decoration:none;
+  border:1px solid transparent;
+  font-size:1rem;
+  font-family:inherit;
+  cursor:pointer;
+}
+.btn-primary{ background:var(--plum); color:#fff; }
+.btn-wa{ background:var(--wa); color:#fff; }
+.btn-ghost{ background:transparent; color:var(--ink); border-color:var(--line); }
 
-        header {
-            padding: 50px 20px;
-            background: rgba(10,10,10,0.55);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
-        }
+/* ============ BARRA SUPERIOR / MENÚ (sticky) ============ */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:rgba(250,247,242,.88);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+@media (prefers-color-scheme: dark){
+  .topbar{ background:rgba(29,21,32,.88); }
+}
+.topbar-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding-top:10px;
+  padding-bottom:10px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color:var(--ink);
+  min-width:0;
+}
+.brand img{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  object-fit:cover;
+  flex-shrink:0;
+}
+.brand-name{ display:block; font-weight:700; line-height:1.2; }
+.brand-sub{ display:block; font-size:.78rem; color:var(--ink-2); line-height:1.3; }
+.nav-links{ display:flex; align-items:center; gap:4px; }
+.nav-links a{
+  font-size:.95rem;
+  font-weight:600;
+  padding:10px 12px;
+  border-radius:999px;
+  color:var(--ink);
+  text-decoration:none;
+  white-space:nowrap;
+}
+.nav-links a:hover{ background:var(--surface-2); }
+.nav-links a.nav-cta{
+  background:var(--plum);
+  color:#fff;
+}
+.nav-links a.nav-cta:hover{ background:var(--plum); }
+@media (prefers-color-scheme: dark){
+  .nav-links a.nav-cta{ background:var(--rose); color:#241021; }
+  .nav-links a.nav-cta:hover{ background:var(--rose); }
+}
+@media (max-width:719px){
+  .nav-links a:not(.nav-cta){ display:none; }
+}
 
-        h1 {
-            font-size: 3rem;
-            color: #d7bde2;
-            letter-spacing: 2px;
-        }
+/* ============ PORTADA / HERO ============ */
+.hero{
+  background:linear-gradient(var(--bg-2), var(--bg));
+  padding:52px 0 40px;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:40px;
+  align-items:center;
+}
+@media (max-width:860px){
+  .hero-grid{ grid-template-columns:1fr; }
+}
+.kicker{
+  text-transform:uppercase;
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:.14em;
+  color:var(--rose);
+  margin-bottom:14px;
+}
+.hero h1{ font-size:clamp(2.3rem, 5.2vw, 3.6rem); }
+.hero h1 em{ font-style:italic; color:var(--rose); }
+.hero-lead{
+  font-size:1.14rem;
+  color:var(--ink-2);
+  max-width:34rem;
+  margin-top:18px;
+}
+.hero-cred{ margin-top:14px; font-weight:600; }
+.hero-cred span{ font-weight:400; color:var(--ink-2); }
+.hero-btns{ display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
+.hero-seals{ display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+.hero-seals span{
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:8px 14px;
+  border-radius:999px;
+  font-size:.9rem;
+  font-weight:600;
+}
+.hero-photo{ position:relative; }
+.hero-photo > img{
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  object-position:top;
+  border-radius:24px;
+  box-shadow:var(--shadow);
+}
+.hero-card{
+  position:absolute;
+  left:12px;
+  bottom:18px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:12px 16px;
+  max-width:250px;
+  box-shadow:var(--shadow);
+}
+@media (min-width:861px){
+  .hero-card{ left:-14px; }
+}
+.hero-card strong{ display:block; font-size:.95rem; }
+.hero-card span{ display:block; font-size:.85rem; color:var(--ink-2); }
 
-        .subtitulo {
-            margin-top: 15px;
-            font-size: 1.1rem;
-            color: #d2b4de;
-        }
+/* ============ SERVICIOS ============ */
+.servicios-grid{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:18px;
+}
+@media (max-width:760px){
+  .servicios-grid{ grid-template-columns:1fr; }
+}
+.servicio{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:26px;
+  box-shadow:var(--shadow);
+}
+.servicio h3{ font-size:1.35rem; }
+.servicio p, .servicio ul{ color:var(--ink-2); }
+.servicio p{ margin-top:10px; }
+.servicio ul{ margin:12px 0 0; padding-left:20px; }
+.servicio li{ margin:4px 0; }
+.tag{
+  display:inline-block;
+  font-size:.78rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  padding:5px 11px;
+  border-radius:999px;
+  margin-bottom:12px;
+}
+.tag-rosa{ background:var(--rose-soft); color:var(--rose); }
+.tag-salvia{ background:var(--sage-soft); color:var(--sage); }
 
-        .contenedor-botones {
-            max-width: 1100px;
-            margin: 50px auto 30px auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 30px;
-            padding: 20px;
-            flex: 1;
-        }
+/* ============ SOBRE MÍ ============ */
+.sobre-mi{ background:var(--bg-2); }
+.sobre-mi-grid{
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  gap:40px;
+  align-items:start;
+}
+@media (max-width:860px){
+  .sobre-mi-grid{ grid-template-columns:1fr; }
+}
+.sobre-mi-foto{
+  width:100%;
+  border-radius:24px;
+  box-shadow:var(--shadow);
+}
+.logo-franja{
+  margin-top:14px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:10px 14px;
+}
+.logo-franja img{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  object-fit:cover;
+  flex-shrink:0;
+}
+.logo-franja p{ font-size:.9rem; color:var(--ink-2); }
+.sobre-mi-texto h2{ font-size:clamp(1.7rem, 3.4vw, 2.3rem); margin-bottom:10px; }
+.sobre-mi-texto > p{ margin-top:14px; }
+.sobre-mi-texto > p:nth-of-type(2){ color:var(--ink-2); }
+.valores{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:14px;
+  margin-top:22px;
+}
+@media (max-width:560px){
+  .valores{ grid-template-columns:1fr; }
+}
+.valor{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:16px;
+}
+.valor h3{ font-size:1rem; font-family:inherit; font-weight:700; color:var(--ink); }
+.valor p{ font-size:.94rem; color:var(--ink-2); margin-top:6px; }
 
-        .card {
-            background: rgba(255,255,255,0.08);
-            backdrop-filter: blur(14px);
-            border-radius: 24px;
-            padding: 25px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
-            transition: 0.3s ease;
-        }
+/* ============ CÓMO EMPEZAMOS / PROCESO ============ */
+.proceso-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:18px;
+}
+@media (max-width:760px){
+  .proceso-grid{ grid-template-columns:1fr; }
+}
+.paso{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:24px;
+}
+.paso-num{
+  font-family:"Playfair Display", Georgia, serif;
+  font-size:2rem;
+  font-weight:700;
+  color:var(--rose);
+}
+.paso h3{ font-size:1.15rem; margin:6px 0; }
+.paso p{ font-size:.97rem; color:var(--ink-2); }
+.proceso-btns{ display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
 
-        .card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 18px 35px rgba(0,0,0,0.45);
-        }
+/* ============ PSICOLOGÍA CON HILO ============ */
+.hilo{
+  background:#4a2c44;
+  color:#f6eef3;
+}
+.hilo h2, .hilo h3{ color:#fff; }
+.hilo .section-head p{ color:#e3d3de; }
+.hilo-top{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:36px;
+  align-items:center;
+  margin-bottom:36px;
+}
+@media (max-width:860px){
+  .hilo-top{ grid-template-columns:1fr; }
+}
+.hilo-kicker{
+  text-transform:uppercase;
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:.14em;
+  color:#eec9da;
+}
+.hilo-texto h2{ font-size:clamp(1.7rem, 3.4vw, 2.3rem); margin-top:10px; }
+.hilo-texto p{ color:#efe3ec; margin-top:14px; }
+.hilo-texto p + p{ margin-top:12px; }
+.emociones{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.emociones span{
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:999px;
+  padding:7px 13px;
+  font-size:.88rem;
+  font-weight:600;
+}
+.hilo-foto{
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  border-radius:24px;
+  box-shadow:0 16px 40px rgba(0,0,0,.35);
+}
+.productos{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:18px;
+}
+@media (max-width:900px){
+  .productos{ grid-template-columns:repeat(2, 1fr); }
+}
+@media (max-width:560px){
+  .productos{ grid-template-columns:1fr; }
+}
+.producto{
+  background:#fff;
+  color:#2e2230;
+  border-radius:var(--radius);
+  border:none;
+  box-shadow:0 12px 28px rgba(0,0,0,.25);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+.producto img{
+  width:100%;
+  aspect-ratio:3/3.4;
+  object-fit:cover;
+}
+.producto-cuerpo{
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  flex:1;
+}
+.producto-cuerpo h3{ font-size:1.12rem; color:#382136; }
+.producto-emocion{ font-size:.9rem; color:#7a5a6d; }
+.producto-precio{ font-weight:700; color:#5f7263; font-size:1.05rem; }
+.producto .btn-pedir{
+  margin-top:auto;
+  background:#1faa55;
+  color:#fff;
+  border-radius:999px;
+  padding:11px 16px;
+  font-weight:700;
+  text-align:center;
+  text-decoration:none;
+}
+.catalogo{
+  margin-top:34px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:var(--radius);
+  padding:22px;
+}
+.catalogo h3{ color:#fff; margin-bottom:10px; }
+.catalogo-lista{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  column-gap:36px;
+}
+@media (max-width:640px){
+  .catalogo-lista{ grid-template-columns:1fr; }
+}
+.catalogo-lista li{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:8px 0;
+  border-bottom:1px dotted rgba(255,255,255,.18);
+  font-size:.97rem;
+}
+.catalogo-nota{ margin-top:16px; font-size:.94rem; color:#e3d3de; }
+.catalogo .btn-wa{ margin-top:18px; }
 
-        .icono {
-            width: 140px;
-            margin-bottom: 15px;
-            border-radius: 18px;
-            box-shadow: 0 0 20px rgba(255,255,255,0.15);
-        }
+/* ============ RECURSOS Y COMUNIDAD ============ */
+.recursos-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:18px;
+}
+@media (max-width:760px){
+  .recursos-grid{ grid-template-columns:1fr; }
+}
+.recurso{
+  display:block;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px;
+  box-shadow:var(--shadow);
+  color:var(--ink);
+  text-decoration:none;
+}
+.recurso strong{ font-size:1.08rem; }
+.recurso p{ font-size:.95rem; color:var(--ink-2); margin-top:8px; }
+.recurso-link{ display:block; color:var(--rose); font-weight:700; margin-top:10px; }
 
-        .enlace-boton {
-            display: block;
-            background: linear-gradient(135deg, #5b2c6f, #7d3c98);
-            color: white;
-            padding: 14px 20px;
-            border-radius: 14px;
-            text-decoration: none;
-            font-size: 17px;
-            font-weight: bold;
-            transition: 0.3s ease;
-        }
+/* ============ PREGUNTAS FRECUENTES ============ */
+.preguntas{ padding-top:0; }
+.preguntas details{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding-left:20px;
+  padding-right:20px;
+  margin-bottom:12px;
+}
+.preguntas summary{
+  font-weight:700;
+  padding-top:12px;
+  padding-bottom:12px;
+  cursor:pointer;
+}
+.preguntas details p{ color:var(--ink-2); padding-bottom:16px; }
 
-        .enlace-boton:hover {
-            transform: scale(1.04);
-            box-shadow: 0 8px 20px rgba(125,60,152,0.4);
-        }
+/* ============ LLAMADO FINAL ============ */
+.cta-final{ background:var(--bg-2); text-align:center; }
+.cta-final h2{ font-size:clamp(1.8rem, 3.6vw, 2.5rem); }
+.cta-final p{
+  color:var(--ink-2);
+  max-width:36rem;
+  margin:14px auto 0;
+}
+.cta-final .hero-btns{ justify-content:center; }
 
-        .nuevo-boton {
-            display: inline-block;
-            background: linear-gradient(135deg, #884ea0, #a569bd);
-            color: white;
-            padding: 16px 30px;
-            border-radius: 16px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 18px;
-            transition: 0.3s ease;
-            margin-top: 15px;
-        }
+/* ============ PIE DE PÁGINA ============ */
+footer{
+  border-top:1px solid var(--line);
+  padding-top:30px;
+  padding-bottom:90px;
+  font-size:.92rem;
+  color:var(--ink-2);
+}
+footer .pie-bloque{ margin-bottom:16px; }
+footer .pie-nombre{ font-weight:700; color:var(--ink); }
+footer a{ color:var(--ink-2); text-decoration:none; }
+footer a:hover{ color:var(--rose); }
 
-        .nuevo-boton:hover {
-            transform: scale(1.06);
-            box-shadow: 0 10px 22px rgba(165,105,189,0.45);
-        }
-
-        .card h2 {
-            color: #e8d5f5;
-            margin-bottom: 15px;
-        }
-
-        .card p {
-            color: #ddd;
-            line-height: 1.6;
-            margin-bottom: 15px;
-        }
-
-        .whatsapp-float {
-            position: fixed;
-            width: 65px;
-            height: 65px;
-            bottom: 22px;
-            right: 22px;
-            background-image: url("logo wtts2.webp");
-            background-size: cover;
-            background-position: center;
-            border-radius: 50%;
-            text-decoration: none;
-            box-shadow: 0px 0px 18px rgba(0,255,0,0.45);
-            animation: floatShadow 2.8s ease-in-out infinite;
-            z-index: 150;
-            transition: transform 0.2s ease;
-        }
-
-        .whatsapp-float:hover {
-            transform: scale(1.12);
-        }
-
-        @keyframes floatShadow {
-            0% {
-                box-shadow: 0px 0px 12px rgba(0,255,0,0.35);
-                transform: translateY(0px);
-            }
-            50% {
-                box-shadow: 0px 0px 22px rgba(0,255,0,0.55);
-                transform: translateY(-5px);
-            }
-            100% {
-                box-shadow: 0px 0px 12px rgba(0,255,0,0.35);
-                transform: translateY(0px);
-            }
-        }
-
-        footer {
-            width: 100%;
-            background: #111;
-            color: #d7bde2;
-            text-align: center;
-            padding: 22px 15px;
-            font-size: 16px;
-            font-weight: bold;
-            border-top: 2px solid rgba(255,255,255,0.08);
-            margin-top: auto;
-        }
-
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2.2rem;
-            }
-
-            .icono {
-                width: 110px;
-            }
-        }
-
-    </style>
+/* ============ BOTÓN FLOTANTE DE WHATSAPP ============ */
+.wa-flotante{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  width:60px;
+  height:60px;
+  background:var(--wa);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 10px 24px rgba(0,0,0,.28);
+  z-index:50;
+}
+.wa-flotante svg{ width:30px; height:30px; fill:#fff; }
+</style>
 </head>
-
 <body>
 
-<header>
-    <h1>PSICOLOGÍA INTELIGENTE</h1>
-    <p class="subtitulo">Bienestar emocional • Terapia de pareja • Profesionalismo y calidez</p>
+<!-- ============ BARRA SUPERIOR / MENÚ ============ -->
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="#inicio">
+      <img src="logo psicologia.jpg" alt="Logo de Psicóloga Eli: cerebro en acuarela" width="40" height="40">
+      <span>
+        <span class="brand-name">Psicóloga Eli</span>
+        <span class="brand-sub">Lic. Elizabeth Calderón Hernández</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Menú principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#proceso">Cómo empezamos</a>
+      <a href="#hilo">Psicología con Hilo</a>
+      <a class="nav-cta" href="https://www.jotform.com/app/251557164193864" target="_blank" rel="noopener">Agendar cita</a>
+    </nav>
+  </div>
 </header>
 
-<section class="contenedor-botones">
-
-    <div class="card">
-        <img src="imagen.png" class="icono">
-        <a href="mi historia.html" class="enlace-boton">Algo sobre mí</a>
+<main>
+  <!-- ============ PORTADA / HERO ============ -->
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div>
+        <p class="kicker">Terapia de pareja · Sexualidad · Bienestar emocional</p>
+        <h1>Tu relación y tu vida íntima merecen un espacio <em>seguro para hablar</em></h1>
+        <p class="hero-lead">Soy la Psicóloga Eli. Acompaño a parejas y personas que quieren comunicarse mejor, recuperar la cercanía y vivir su sexualidad sin culpa ni silencio — con calidez, discreción y criterio profesional.</p>
+        <p class="hero-cred"><strong>Lic. Elizabeth Calderón Hernández</strong> <span>· Psicóloga especializada en sexualidad y terapia de pareja</span></p>
+        <div class="hero-btns">
+          <a class="btn btn-primary" href="https://www.jotform.com/app/251557164193864" target="_blank" rel="noopener">Agendar mi primera cita</a>
+          <a class="btn btn-wa" href="https://wa.me/525619513822?text=Hola%2C%20Psic%C3%B3loga%20Eli.%20Quisiera%20informaci%C3%B3n%20para%20agendar%20una%20primera%20cita." target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+        </div>
+        <div class="hero-seals">
+          <span>Atención personalizada</span>
+          <span>Confidencialidad absoluta</span>
+          <span>Sin juicios</span>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="liz_pagina.jpg" alt="Retrato de la Psicóloga Eli, Lic. Elizabeth Calderón Hernández, con fondo de consultorio cálido">
+        <div class="hero-card">
+          <strong>Primera conversación sin compromiso</strong>
+          <span>Escríbeme y resolvemos tus dudas antes de agendar.</span>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <div class="card">
-        <img src="img_insta.png" class="icono">
-        <a href="https://www.instagram.com/eliza670305/" class="enlace-boton">Instagram</a>
+  <!-- ============ SERVICIOS ============ -->
+  <section id="servicios">
+    <div class="container">
+      <div class="section-head">
+        <h2>Servicios de terapia</h2>
+        <p>Cada proceso es distinto. Estos son los espacios de acompañamiento que ofrezco; en la primera sesión definimos juntos cuál es el adecuado para ti.</p>
+      </div>
+      <div class="servicios-grid">
+        <article class="servicio">
+          <span class="tag tag-rosa">Especialidad</span>
+          <h3>Terapia de pareja</h3>
+          <p>Para parejas que discuten por lo mismo una y otra vez, sienten que se volvieron compañeros de casa o quieren reconstruir la confianza.</p>
+          <ul>
+            <li>Comunicación sin gritos ni silencios largos</li>
+            <li>Celos, infidelidad y reconstrucción de la confianza</li>
+            <li>Acuerdos, límites y decisiones en conjunto</li>
+          </ul>
+        </article>
+        <article class="servicio">
+          <span class="tag tag-rosa">Especialidad</span>
+          <h3>Terapia sexual y de la sexualidad</h3>
+          <p>Un espacio profesional y sin tabúes para hablar de deseo, placer y vida íntima — en pareja o de forma individual.</p>
+          <ul>
+            <li>Diferencias de deseo en la pareja</li>
+            <li>Dificultades de comunicación sobre la intimidad</li>
+            <li>Culpa, vergüenza o miedos aprendidos</li>
+          </ul>
+        </article>
+        <article class="servicio">
+          <span class="tag tag-salvia">Acompañamiento</span>
+          <h3>Terapia individual</h3>
+          <p>Para trabajar ansiedad, tristeza, enojo, duelos y decisiones importantes, a tu ritmo y con herramientas prácticas para tu día a día.</p>
+          <ul>
+            <li>Ansiedad, estrés y manejo de emociones</li>
+            <li>Autoestima y relaciones personales</li>
+            <li>Duelos y etapas de cambio</li>
+          </ul>
+        </article>
+        <article class="servicio">
+          <span class="tag tag-salvia">Herramienta emocional</span>
+          <h3>Psicología con Hilo</h3>
+          <p>Mi proyecto de amigurumis terapéuticos: figuras tejidas a mano que representan emociones y acompañan el proceso dentro y fuera de sesión.</p>
+          <ul>
+            <li>Objetos de contención para niños y adultos</li>
+            <li>Apoyo en duelos, ansiedad y celebraciones</li>
+            <li>Piezas personalizadas hechas a mano</li>
+          </ul>
+        </article>
+      </div>
     </div>
+  </section>
 
-    <div class="card">
-        <img src="img_face.png" class="icono">
-        <a href="https://www.facebook.com/psic.liz.calderon.2025/about_details" class="enlace-boton">Meta (Facebook)</a>
+  <!-- ============ SOBRE MÍ ============ -->
+  <section class="sobre-mi" id="sobre-mi">
+    <div class="container sobre-mi-grid">
+      <div>
+        <img class="sobre-mi-foto" src="liz_pagina.jpg" alt="La Psicóloga Eli en retrato, con fondo de consultorio cálido">
+        <div class="logo-franja">
+          <img src="logo psicologia.jpg" alt="Logo de Psicóloga Eli: cerebro en acuarela" width="52" height="52">
+          <p>El cerebro en acuarela — razón y emoción trabajando juntas — es el símbolo de mi consulta.</p>
+        </div>
+      </div>
+      <div class="sobre-mi-texto">
+        <h2>Sobre mí</h2>
+        <p><strong>Soy Elizabeth Calderón Hernández</strong>, psicóloga. Me especialicé en sexualidad y terapia de pareja porque son los temas de los que menos se habla en voz alta y los que más pesan en silencio.</p>
+        <p>En mi consulta no hay juicios ni prisa. Mi trabajo es ayudarte a entender lo que sientes, ponerle nombre y encontrar — paso a paso — una forma más tranquila de estar contigo y con tu pareja. Atiendo con la discreción que estos temas merecen: lo que se habla en sesión, se queda en sesión.</p>
+        <div class="valores">
+          <div class="valor">
+            <h3>Discreción</h3>
+            <p>Tu historia es tuya. Confidencialidad total en cada sesión y en cada mensaje.</p>
+          </div>
+          <div class="valor">
+            <h3>Calidez con criterio</h3>
+            <p>Cercanía humana respaldada por formación profesional en psicología y sexualidad.</p>
+          </div>
+          <div class="valor">
+            <h3>Sin tabúes</h3>
+            <p>Puedes hablar de deseo, placer y conflictos íntimos con naturalidad y respeto.</p>
+          </div>
+          <div class="valor">
+            <h3>A tu ritmo</h3>
+            <p>Sin presiones ni fórmulas rápidas: un proceso construido para tu momento de vida.</p>
+          </div>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <div class="card">
-        <img src="img_libros.jpg" class="icono">
-        <a href="https://drive.google.com/drive/u/1/folders/1LiUYl6NOhfqhJfcGzAW-1RDT6MEZflOn" class="enlace-boton">Libros Gratis</a>
+  <!-- ============ CÓMO EMPEZAMOS / PROCESO ============ -->
+  <section id="proceso">
+    <div class="container">
+      <div class="section-head">
+        <h2>Cómo empezamos</h2>
+        <p>Dar el primer paso suele ser lo más difícil. Así de simple es el camino:</p>
+      </div>
+      <div class="proceso-grid">
+        <article class="paso">
+          <span class="paso-num">1</span>
+          <h3>Escríbeme</h3>
+          <p>Por WhatsApp o en el formulario de citas. Cuéntame brevemente qué te gustaría trabajar; no necesitas tener las palabras perfectas.</p>
+        </article>
+        <article class="paso">
+          <span class="paso-num">2</span>
+          <h3>Primera sesión</h3>
+          <p>Nos conocemos, escucho tu historia y resolvemos dudas sobre cómo trabajo, tiempos y lo que puedes esperar del proceso.</p>
+        </article>
+        <article class="paso">
+          <span class="paso-num">3</span>
+          <h3>Tu plan de acompañamiento</h3>
+          <p>Definimos juntos los objetivos y el ritmo de las sesiones, y avanzamos con herramientas prácticas entre una sesión y otra.</p>
+        </article>
+      </div>
+      <div class="proceso-btns">
+        <a class="btn btn-primary" href="https://www.jotform.com/app/251557164193864" target="_blank" rel="noopener">Agendar cita</a>
+        <a class="btn btn-ghost" href="https://wa.me/525619513822?text=Hola%2C%20Psic%C3%B3loga%20Eli.%20Tengo%20una%20duda%20antes%20de%20agendar." target="_blank" rel="noopener">Preguntar antes por WhatsApp</a>
+      </div>
     </div>
+  </section>
 
-    <div class="card">
-        <img src="armando.png" class="icono">
-        <a href="https://www.armandoquirozadame.com/libros/" class="enlace-boton">Venta de Libros</a>
+  <!-- ============ PSICOLOGÍA CON HILO ============ -->
+  <section class="hilo" id="hilo">
+    <div class="container">
+      <div class="hilo-top">
+        <div class="hilo-texto">
+          <p class="hilo-kicker">Una herramienta de mi consulta</p>
+          <h2>Psicología con Hilo</h2>
+          <p>El amigurumi como herramienta emocional. Tejer activa las mismas zonas del cerebro que la meditación: reduce el estrés, mejora la atención plena y da una sensación de logro y control. Y estas figuras pequeñas y abrazables se convierten en objetos emocionales: representan lo que sentimos, acompañan duelos, celebran alegrías y nos recuerdan que podemos crear algo bello incluso en días difíciles.</p>
+          <p>Cada figura representa una emoción. Conócela y conecta con la tuya — como regalo, como compañía o como parte de tu proceso terapéutico.</p>
+          <div class="emociones">
+            <span>Tristeza</span>
+            <span>Alegría</span>
+            <span>Enojo</span>
+            <span>Ansiedad</span>
+            <span>Calma</span>
+            <span>Esperanza</span>
+          </div>
+        </div>
+        <img class="hilo-foto" src="Psicología y amiguru.png" alt="Escena de amigurumis de Psicología con Hilo: una sesión de terapia tejida a mano, con cerebro, corazón y figuras de emociones">
+      </div>
+
+      <!-- Productos destacados -->
+      <div class="productos">
+        <article class="producto">
+          <img src="am_1.png" alt="Amigurumi de abeja tejida a mano">
+          <div class="producto-cuerpo">
+            <h3>Abeja tejida artesanal</h3>
+            <p class="producto-emocion">Alegría y energía para empezar el día.</p>
+            <p class="producto-precio">$100 MXN</p>
+            <a class="btn-pedir" href="https://wa.me/525619513822?text=Hola%2C%20quiero%20pedir%20la%20Abeja%20tejida%20artesanal%20(%24100%20MXN)%20de%20Psicolog%C3%ADa%20con%20Hilo." target="_blank" rel="noopener">Pedir por WhatsApp</a>
+          </div>
+        </article>
+        <article class="producto">
+          <img src="am_8.png" alt="Amigurumi de sirena tejida a mano">
+          <div class="producto-cuerpo">
+            <h3>Figura sirena</h3>
+            <p class="producto-emocion">Libertad y conexión con lo que sientes.</p>
+            <p class="producto-precio">$500 MXN</p>
+            <a class="btn-pedir" href="https://wa.me/525619513822?text=Hola%2C%20quiero%20pedir%20la%20Figura%20sirena%20(%24500%20MXN)%20de%20Psicolog%C3%ADa%20con%20Hilo." target="_blank" rel="noopener">Pedir por WhatsApp</a>
+          </div>
+        </article>
+        <article class="producto">
+          <img src="am_11.jpeg" alt="Amigurumi de Stitch tejido a mano">
+          <div class="producto-cuerpo">
+            <h3>Figura Stitch</h3>
+            <p class="producto-emocion">Pertenencia: la familia que elegimos.</p>
+            <p class="producto-precio">$600 MXN</p>
+            <a class="btn-pedir" href="https://wa.me/525619513822?text=Hola%2C%20quiero%20pedir%20la%20Figura%20Stitch%20(%24600%20MXN)%20de%20Psicolog%C3%ADa%20con%20Hilo." target="_blank" rel="noopener">Pedir por WhatsApp</a>
+          </div>
+        </article>
+        <article class="producto">
+          <img src="am_15.png" alt="Amigurumi de princesa tejida a mano">
+          <div class="producto-cuerpo">
+            <h3>Figura princesa</h3>
+            <p class="producto-emocion">Autoestima y la niña interior que celebra.</p>
+            <p class="producto-precio">$800 MXN</p>
+            <a class="btn-pedir" href="https://wa.me/525619513822?text=Hola%2C%20quiero%20pedir%20la%20Figura%20princesa%20(%24800%20MXN)%20de%20Psicolog%C3%ADa%20con%20Hilo." target="_blank" rel="noopener">Pedir por WhatsApp</a>
+          </div>
+        </article>
+        <article class="producto">
+          <img src="am_19.png" alt="Amigurumi de bailarina de ballet tejida a mano">
+          <div class="producto-cuerpo">
+            <h3>Figura bailarina de ballet</h3>
+            <p class="producto-emocion">Constancia y orgullo por lo que logras.</p>
+            <p class="producto-precio">$600 MXN</p>
+            <a class="btn-pedir" href="https://wa.me/525619513822?text=Hola%2C%20quiero%20pedir%20la%20Figura%20bailarina%20de%20ballet%20(%24600%20MXN)%20de%20Psicolog%C3%ADa%20con%20Hilo." target="_blank" rel="noopener">Pedir por WhatsApp</a>
+          </div>
+        </article>
+        <article class="producto">
+          <img src="am_24.jpeg" alt="Amigurumi de unicornio tejido a mano">
+          <div class="producto-cuerpo">
+            <h3>Figura unicornio</h3>
+            <p class="producto-emocion">Esperanza e imaginación en días difíciles.</p>
+            <p class="producto-precio">$600 MXN</p>
+            <a class="btn-pedir" href="https://wa.me/525619513822?text=Hola%2C%20quiero%20pedir%20la%20Figura%20unicornio%20(%24600%20MXN)%20de%20Psicolog%C3%ADa%20con%20Hilo." target="_blank" rel="noopener">Pedir por WhatsApp</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Catálogo completo -->
+      <div class="catalogo">
+        <h3>Catálogo completo</h3>
+        <ul class="catalogo-lista">
+          <li><span>Personaje personalizado</span><strong>Precio según diseño</strong></li>
+          <li><span>Abeja tejida artesanal</span><strong>$100 MXN</strong></li>
+          <li><span>Mantel navideño</span><strong>$150 MXN</strong></li>
+          <li><span>Almohada</span><strong>$100 MXN</strong></li>
+          <li><span>Jeringa personalizada</span><strong>$50 MXN</strong></li>
+          <li><span>Figura personalizada</span><strong>$70 – $100 MXN</strong></li>
+          <li><span>Figura Pebbles</span><strong>$100 MXN</strong></li>
+          <li><span>Figura sirena</span><strong>$500 MXN</strong></li>
+          <li><span>Figura patito</span><strong>$70 MXN</strong></li>
+          <li><span>Figura cactus</span><strong>$600 MXN</strong></li>
+          <li><span>Figura Stitch</span><strong>$600 MXN</strong></li>
+          <li><span>Figura Pato Donald</span><strong>$500 MXN</strong></li>
+          <li><span>Figura sol</span><strong>$70 MXN</strong></li>
+          <li><span>Figuras dinosaurios</span><strong>$400 MXN</strong></li>
+          <li><span>Figura princesa</span><strong>$800 MXN</strong></li>
+          <li><span>Figura caballito</span><strong>$70 MXN</strong></li>
+          <li><span>Figura gato y corazón</span><strong>$70 MXN</strong></li>
+          <li><span>Figura pan</span><strong>$70 MXN</strong></li>
+          <li><span>Figura bailarina de ballet</span><strong>$600 MXN</strong></li>
+          <li><span>Figura pollito</span><strong>$70 MXN</strong></li>
+          <li><span>Figura Rana René</span><strong>$600 MXN</strong></li>
+          <li><span>Figura tlacuache</span><strong>$500 MXN</strong></li>
+          <li><span>Figura tortugas</span><strong>$100 MXN</strong></li>
+          <li><span>Figura unicornio</span><strong>$600 MXN</strong></li>
+        </ul>
+        <p class="catalogo-nota">Todas las piezas se tejen a mano bajo pedido. Para encargar la tuya o pedir un personaje personalizado, escríbeme por WhatsApp y cuéntame qué emoción quieres abrazar.</p>
+        <a class="btn btn-wa" href="https://wa.me/525619513822?text=Hola%2C%20quiero%20encargar%20un%20amigurumi%20de%20Psicolog%C3%ADa%20con%20Hilo." target="_blank" rel="noopener">Encargar mi amigurumi</a>
+      </div>
     </div>
+  </section>
 
-    <div class="card">
-        <h2>Psicología con Hilo</h2>
-        <img src="Psicología y amiguru.png" class="icono">
-        <p> Psicología con Hilo, El amigurumi como herramienta emocional, son muñecos que representan emociones, tristeza, alegría, enojo, ansiedad, conócelos y conecta con el tuyo. </p>
-        <a href="amigos.html" class="nuevo-boton">Ir a Amigurumis</a>
+  <!-- ============ RECURSOS Y COMUNIDAD ============ -->
+  <section id="recursos">
+    <div class="container">
+      <div class="section-head">
+        <h2>Recursos y comunidad</h2>
+        <p>Contenido de psicología para tu día a día y lectura gratuita para seguir aprendiendo.</p>
+      </div>
+      <div class="recursos-grid">
+        <a class="recurso" href="https://www.instagram.com/eliza670305/" target="_blank" rel="noopener">
+          <strong>Instagram</strong>
+          <p>Consejos breves sobre pareja, sexualidad y bienestar emocional, en @eliza670305.</p>
+          <span class="recurso-link">Seguir →</span>
+        </a>
+        <a class="recurso" href="https://www.facebook.com/psic.liz.calderon.2025/about_details" target="_blank" rel="noopener">
+          <strong>Facebook</strong>
+          <p>Publicaciones y novedades de la consulta en mi página de Facebook.</p>
+          <span class="recurso-link">Visitar →</span>
+        </a>
+        <a class="recurso" href="https://drive.google.com/drive/u/1/folders/1LiUYl6NOhfqhJfcGzAW-1RDT6MEZflOn" target="_blank" rel="noopener">
+          <strong>Libros gratis</strong>
+          <p>Una selección de lectura de psicología para acompañarte fuera de sesión.</p>
+          <span class="recurso-link">Abrir biblioteca →</span>
+        </a>
+      </div>
     </div>
+  </section>
 
-</section>
+  <!-- ============ PREGUNTAS FRECUENTES ============ -->
+  <section class="preguntas" id="preguntas">
+    <div class="container">
+      <div class="section-head">
+        <h2>Preguntas frecuentes</h2>
+      </div>
+      <details>
+        <summary>¿La terapia de pareja es solo si estamos “muy mal”?</summary>
+        <p>No. Muchas parejas llegan a tiempo: cuando notan que discuten por lo mismo, que la cercanía se enfrió o que quieren entenderse mejor antes de que el desgaste crezca. Pedir ayuda temprano es una fortaleza, no un fracaso.</p>
+      </details>
+      <details>
+        <summary>¿Todo lo que diga en sesión es confidencial?</summary>
+        <p>Sí. La confidencialidad es la base de mi trabajo: lo que compartes en sesión se queda en sesión, y los mensajes para agendar se tratan con la misma discreción.</p>
+      </details>
+      <details>
+        <summary>¿Me va a dar pena hablar de sexualidad?</summary>
+        <p>Es normal sentir algo de vergüenza al principio. Mi especialidad es justamente crear un espacio profesional, respetuoso y sin juicios donde puedas hablar de tu vida íntima con naturalidad, a tu ritmo.</p>
+      </details>
+      <details>
+        <summary>¿Cómo agendo y cómo pago?</summary>
+        <p>Puedes agendar en el formulario de citas o escribirme por WhatsApp. Ahí resolvemos horario y forma de pago antes de tu primera sesión, sin compromiso.</p>
+      </details>
+      <details>
+        <summary>¿Qué son los amigurumis de Psicología con Hilo?</summary>
+        <p>Son figuras tejidas a mano que representan emociones — tristeza, alegría, enojo, ansiedad — y funcionan como objetos de contención y compañía. Puedes encargarlas aunque no estés en terapia, o usarlas como parte de tu proceso.</p>
+      </details>
+    </div>
+  </section>
 
-<a href="https://wa.link/ogwv6u" class="whatsapp-float" target="_blank"></a>
+  <!-- ============ LLAMADO FINAL ============ -->
+  <section class="cta-final">
+    <div class="container">
+      <h2>El primer paso es una conversación</h2>
+      <p>Si algo de lo que leíste te hizo sentido, escríbeme. Sin compromiso, sin prisa y con total discreción.</p>
+      <div class="hero-btns">
+        <a class="btn btn-primary" href="https://www.jotform.com/app/251557164193864" target="_blank" rel="noopener">Agendar mi cita</a>
+        <a class="btn btn-wa" href="https://wa.me/525619513822?text=Hola%2C%20Psic%C3%B3loga%20Eli.%20Quisiera%20informaci%C3%B3n%20para%20una%20primera%20cita." target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
 
+<!-- ============ PIE DE PÁGINA ============ -->
 <footer>
-    © Colaboración especial de la Lic. Elizabeth Calderón y Lic. Armando Quiroz Adame <br><br>
-    © Psicología Integral 2024 - 2026 <br><br>
-    © Página creada por Blackmoon Systems 2024 - 2026
+  <div class="container">
+    <div class="pie-bloque">
+      <p class="pie-nombre">Psicóloga Eli</p>
+      <p>Lic. Elizabeth Calderón Hernández</p>
+      <p>Terapia de pareja · Sexualidad · Bienestar emocional</p>
+    </div>
+    <div class="pie-bloque">
+      <a href="https://www.instagram.com/eliza670305/" target="_blank" rel="noopener">Instagram</a> ·
+      <a href="https://www.facebook.com/psic.liz.calderon.2025/about_details" target="_blank" rel="noopener">Facebook</a> ·
+      <a href="https://wa.me/525619513822" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <p>Psicología con Hilo · Amigurumis tejidos a mano</p>
+  </div>
 </footer>
+
+<!-- ============ BOTÓN FLOTANTE DE WHATSAPP ============ -->
+<a class="wa-flotante" href="https://wa.me/525619513822?text=Hola%2C%20Psic%C3%B3loga%20Eli.%20Quisiera%20informaci%C3%B3n." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
 
 </body>
 </html>
